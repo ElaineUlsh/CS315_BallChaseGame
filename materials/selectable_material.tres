@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://byyvog2w16tlm"]
+
+[ext_resource type="Material" uid="uid://gnx24x0ae7q6" path="res://materials/outline_material.tres" id="1_wjuyn"]
+
+[resource]
+next_pass = ExtResource("1_wjuyn")

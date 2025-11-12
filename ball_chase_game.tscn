@@ -1,0 +1,135 @@
+[gd_scene load_steps=17 format=3 uid="uid://dfkrn3s3w0xl3"]
+
+[ext_resource type="Script" uid="uid://xwx2y64a18a4" path="res://scripts/player.gd" id="1_d01i8"]
+[ext_resource type="PackedScene" uid="uid://cysplqorof7g6" path="res://models/number-0.glb" id="2_wjo7f"]
+[ext_resource type="PackedScene" uid="uid://7lq73j8y8wt7" path="res://models/number-2.glb" id="3_1bffu"]
+[ext_resource type="Material" uid="uid://byyf4n3r5lymd" path="res://materials/ball_gound_material.tres" id="4_1bffu"]
+[ext_resource type="Material" uid="uid://byyvog2w16tlm" path="res://materials/selectable_material.tres" id="5_eordt"]
+[ext_resource type="Script" uid="uid://cj6ffm5dntto8" path="res://scripts/selectable.gd" id="5_jkkb0"]
+[ext_resource type="Script" uid="uid://e4ayxvjw07u4" path="res://dog.gd" id="7_bxa1r"]
+[ext_resource type="PackedScene" uid="uid://brr4vloq3mcfc" path="res://models/animal-dog.glb" id="7_j32ri"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wnnbj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_eordt"]
+radius = 0.111718
+
+[sub_resource type="SphereMesh" id="SphereMesh_jkkb0"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_jkkb0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wjo7f"]
+size = Vector3(18.6523, 1, 54.9491)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wjo7f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jkkb0"]
+size = Vector3(0.373413, 0.496582, 0.206427)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jkkb0"]
+
+[node name="BallChaseGame" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("1_d01i8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_wnnbj")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.598782, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1.9072, 0, 0, 0, 1, 0, -0.598782, 0)
+target_position = Vector3(0, 0, -4.5)
+
+[node name="PickupJoint" type="Generic6DOFJoint3D" parent="Player/Camera3D"]
+node_a = NodePath("../..")
+
+[node name="CameraRotator" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Ball" type="RigidBody3D" parent="." groups=["pickable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.797957, 2.50914)
+script = ExtResource("5_jkkb0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+shape = SubResource("SphereShape3D_eordt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball"]
+transform = Transform3D(0.213357, 0, 0, 0, 0.213357, 0, 0, 0, 0.213357, 0, 0, 0)
+material_override = ExtResource("5_eordt")
+mesh = SubResource("SphereMesh_jkkb0")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_jkkb0")
+
+[node name="Ground" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.173828, 0, -0.0254517)
+shape = SubResource("BoxShape3D_wjo7f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Ground"]
+transform = Transform3D(18.7403, 0, 0, 0, 1, 0, 0, 0, 54.8385, 0, 0, 0)
+material_override = ExtResource("4_1bffu")
+mesh = SubResource("BoxMesh_wjo7f")
+
+[node name="Number" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.64395)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Number"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0275269, 0.251709, -0.0017788)
+shape = SubResource("BoxShape3D_jkkb0")
+
+[node name="number-22" parent="NavigationRegion3D/Number" instance=ExtResource("3_1bffu")]
+transform = Transform3D(0.0508893, 0, 0.998704, 0, 1, 0, -0.998704, 0, 0.0508893, 0, 0, 0)
+
+[node name="Number2" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6368, 0, -3.64395)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Number2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0275269, 0.251709, -0.0017788)
+shape = SubResource("BoxShape3D_jkkb0")
+
+[node name="number-22" parent="NavigationRegion3D/Number2" instance=ExtResource("3_1bffu")]
+transform = Transform3D(0.0508893, 0, 0.998704, 0, 1, 0, -0.998704, 0, 0.0508893, 0, 0, 0)
+
+[node name="Number3" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.29358, 0, -3.64395)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Number3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0275269, 0.251709, -0.0017788)
+shape = SubResource("BoxShape3D_jkkb0")
+
+[node name="number-22" parent="NavigationRegion3D/Number3" instance=ExtResource("3_1bffu")]
+transform = Transform3D(0.0508893, 0, 0.998704, 0, 1, 0, -0.998704, 0, 0.0508893, 0, 0, 0)
+
+[node name="Number4" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92013, 0, -3.64395)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Number4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0275269, 0.251709, -0.0017788)
+shape = SubResource("BoxShape3D_jkkb0")
+
+[node name="number-22" parent="NavigationRegion3D/Number4" instance=ExtResource("3_1bffu")]
+transform = Transform3D(0.0508893, 0, 0.998704, 0, 1, 0, -0.998704, 0, 0.0508893, 0, 0, 0)
+
+[node name="number-02" parent="NavigationRegion3D" instance=ExtResource("2_wjo7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.43568, 0, 0.0213065)
+
+[node name="Dog" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.097, 0, -4.76439)
+script = ExtResource("7_bxa1r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dog"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_jkkb0")
+
+[node name="animal-dog2" parent="Dog" instance=ExtResource("7_j32ri")]
+transform = Transform3D(0.0204539, 0, 0.999791, 0, 1, 0, -0.999791, 0, 0.0204539, 0, 0, 0)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Dog"]
